@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Plus, Pencil, Trash2, Check, X } from "lucide-react";
-import axios from "axios";
+
+import api from "../services/api";
 
 const DATA_AWAL = [
   {
@@ -28,8 +29,8 @@ export default function BankSoal() {
   });
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/questions")
+    api
+      .get("/api/questions")
       .then((res) => {
         if (Array.isArray(res.data) && res.data.length > 0) {
           setSoalList(res.data);
@@ -65,14 +66,14 @@ export default function BankSoal() {
     setEditId(null);
 
     try {
-      await axios.put(`http://localhost:5000/api/questions/${id}`, dataUpdate);
+      await api.put(`/api/questions/${id}`, dataUpdate);
     } catch {}
   };
 
   const hapusSoal = async (id) => {
     setSoalList((prev) => prev.filter((item) => item.id !== id));
     try {
-      await axios.delete(`http://localhost:5000/api/questions/${id}`);
+      await api.delete(`/api/questions/${id}`);
     } catch {}
   };
 

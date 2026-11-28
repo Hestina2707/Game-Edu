@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+
+import api from "../services/api";
 
 export default function Login() {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      const res = await axios.post("http://localhost:5000/api/login", form);
+      const res = await api.post("/api/login", form);
       localStorage.setItem("gameedu_token", res.data.token);
       localStorage.setItem("gameedu_user", JSON.stringify(res.data.user));
       navigate("/guru");

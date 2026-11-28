@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { UserPlus, Pencil, Trash2, Check, X } from "lucide-react";
-import axios from "axios";
+
+import api from "../services/api";
 
 const SISWA_AWAL = [
   { id: 1, nama: "Rara Anindya", kelas: "XI IPA 2", tim: "Tim Komering", poin: 940 },
@@ -28,8 +29,8 @@ export default function KelasSiswa() {
   });
 
   useEffect(() => {
-    axios
-      .get("http://localhost:5000/api/students")
+    api
+      .get("/api/students")
       .then((res) => {
         if (Array.isArray(res.data) && res.data.length > 0) {
           setSiswa(res.data);
@@ -51,7 +52,7 @@ export default function KelasSiswa() {
     };
 
     try {
-      const res = await axios.post("http://localhost:5000/api/students", dataBaru);
+      const res = await api.post("/api/students", dataBaru);
       setSiswa((prev) => [{ ...dataBaru, id: res.data.id || Date.now() }, ...prev]);
       setPesan("Siswa berhasil ditambahkan ke database!");
     } catch {
@@ -90,7 +91,7 @@ export default function KelasSiswa() {
     setEditId(null);
 
     try {
-      await axios.put(`http://localhost:5000/api/students/${id}`, dataUpdate);
+      await api.put(`/api/students/${id}`, dataUpdate);
       setPesan("Data siswa berhasil diperbarui!");
     } catch {
       setPesan("Perubahan disimpan secara lokal.");
@@ -101,7 +102,7 @@ export default function KelasSiswa() {
   const hapusSiswa = async (id) => {
     setSiswa((prev) => prev.filter((item) => item.id !== id));
     try {
-      await axios.delete(`http://localhost:5000/api/students/${id}`);
+      await api.delete(`/api/students/${id}`);
       setPesan("Siswa berhasil dihapus.");
     } catch {}
   };

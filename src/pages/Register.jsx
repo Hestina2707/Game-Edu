@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
+
+import api from "../services/api";
 
 export default function Register() {
   const navigate = useNavigate();
@@ -13,7 +14,7 @@ export default function Register() {
     setError("");
     setLoading(true);
     try {
-      await axios.post("http://localhost:5000/api/register", form);
+      await api.post("/api/register", form);
       alert("Registrasi berhasil! Silakan login.");
       navigate("/login");
     } catch (err) {

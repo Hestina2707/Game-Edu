@@ -1,7 +1,8 @@
 // frontend/src/pages/TambahSoal.jsx
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import axios from "axios";
+
+import api from "../services/api";
 export default function TambahSoal() {
     const navigate = useNavigate();
     const [form, setForm] = useState({
@@ -11,7 +12,7 @@ export default function TambahSoal() {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await axios.post("http://localhost:5000/api/questions", form);
+            await api.post("/api/questions", form);
             alert("Soal berhasil disimpan ke MySQL!");
         } catch {
             alert("Soal tersimpan lokal (nyalakan server backend untuk simpan ke MySQL).");
