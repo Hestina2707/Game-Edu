@@ -5,21 +5,44 @@ import api from "../services/api";
 
 export default function Login() {
   const navigate = useNavigate();
-  const [form, setForm] = useState({ email: "", password: "" });
+
+  const [form, setForm] = useState({
+    email: "",
+    password: ""
+  });
+
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
     setError("");
     setLoading(true);
+
     try {
       const res = await api.post("/api/login", form);
-      localStorage.setItem("gameedu_token", res.data.token);
-      localStorage.setItem("gameedu_user", JSON.stringify(res.data.user));
-      navigate("/guru");
+
+      // Simpan token dan data pengguna
+      localStorage.setItem(
+        "gameedu_token",
+        res.data.token
+      );
+
+      localStorage.setItem(
+        "gameedu_user",
+        JSON.stringify(res.data.user)
+      );
+
+      // Masuk ke dashboard guru
+      navigate("/guru", { replace: true });
+
     } catch (err) {
-      setError(err.response?.data?.message || "Gagal login. Cek server backend.");
+      setError(
+        err.response?.data?.message ||
+        "Gagal login. Periksa email, password, atau koneksi server."
+      );
+
     } finally {
       setLoading(false);
     }
@@ -27,13 +50,25 @@ export default function Login() {
 
   return (
     <div className="min-h-screen bg-[#f4f6fb] flex items-center justify-center p-4">
+
       <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-2xs space-y-5">
+
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center">A</div>
-          <div>
-            <h1 className="font-bold text-slate-900 text-base">ASALink Arena</h1>
-            <p className="text-xs text-slate-400">Masuk ke Dashboard Guru</p>
+
+          <div className="w-10 h-10 rounded-xl bg-blue-600 text-white font-bold flex items-center justify-center">
+            A
           </div>
+
+          <div>
+            <h1 className="font-bold text-slate-900 text-base">
+              ASALink Arena
+            </h1>
+
+            <p className="text-xs text-slate-400">
+              Masuk ke Dashboard Guru
+            </p>
+          </div>
+
         </div>
 
         {error && (
@@ -43,28 +78,47 @@ export default function Login() {
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+
           <div>
-            <label className="text-xs font-semibold text-slate-600">Email</label>
+            <label className="text-xs font-semibold text-slate-600">
+              Email
+            </label>
+
             <input
               type="email"
               value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  email: e.target.value
+                })
+              }
               placeholder="guru@sekolah.sch.id"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
               required
             />
           </div>
+
           <div>
-            <label className="text-xs font-semibold text-slate-600">Password</label>
+            <label className="text-xs font-semibold text-slate-600">
+              Password
+            </label>
+
             <input
               type="password"
               value={form.password}
-              onChange={(e) => setForm({ ...form, password: e.target.value })}
+              onChange={(e) =>
+                setForm({
+                  ...form,
+                  password: e.target.value
+                })
+              }
               placeholder="••••••••"
               className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm"
               required
             />
           </div>
+
           <button
             type="submit"
             disabled={loading}
@@ -72,14 +126,20 @@ export default function Login() {
           >
             {loading ? "Memproses..." : "Masuk"}
           </button>
+
         </form>
 
         <p className="text-xs text-center text-slate-500">
           Belum punya akun guru?{" "}
-          <Link to="/register" className="text-blue-600 font-semibold hover:underline">
+
+          <Link
+            to="/register"
+            className="text-blue-600 font-semibold hover:underline"
+          >
             Daftar di sini
           </Link>
         </p>
+
       </div>
     </div>
   );

@@ -81,7 +81,7 @@ export default function BankSoal() {
     <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg sm:text-xl font-bold text-slate-900">Bank Soal Kelas</h2>
+          <h2 className="text-lg sm:text-xl font-bold text-slate-900">Bank Soal elas</h2>
           <p className="text-xs text-slate-500">
             Semua pertanyaan yang siap digunakan pada sesi permainan.
           </p>
